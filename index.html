@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAD commissions</title>
+<style>
+:root{--blue:#123f73;--ink:#14212f;--paper:#f3f6fa;--white:#fff;--line:#b9c9dc;--mark:#ffd23f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+nav{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;padding:1rem 6vw;background:var(--blue)}
+nav a{color:var(--white);text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav div{display:flex;gap:1.25rem}
+header{padding:5rem 6vw;color:var(--white);background-color:var(--blue);
+ background-image:linear-gradient(#ffffff18 1px,transparent 1px),linear-gradient(90deg,#ffffff18 1px,transparent 1px);
+ background-size:32px 32px}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;max-width:16ch;margin-bottom:1rem}
+header p{max-width:55ch;margin-bottom:2rem}
+.btn{display:inline-block;background:var(--mark);color:var(--ink);border:0;padding:.8rem 1.4rem;font:600 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+section{padding:3.5rem 6vw;max-width:900px;margin:auto}
+h2{color:var(--blue);margin-bottom:1rem}
+ul{list-style:none}
+li{padding:1rem 0;border-bottom:1px solid var(--line)}
+form{display:grid;gap:1rem}
+label{display:grid;gap:.3rem;font-weight:600}
+input,select,textarea{font:inherit;padding:.7rem;border:1px solid var(--line);background:var(--white);width:100%}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+footer{text-align:center;padding:2rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top"><strong>CAD Commisions</strong></a>
+  <div><a href="#about">About</a><a href="#services">Services</a><a href="#enquire">Enquire</a></div>
+</nav>
+
+<header id="top">
+  <h1>Your idea, drawn to the millimetre</h1>
+  <p>CAD commissions from a university student: 2D drawings, 3D models and files ready for 3D printing.</p>
+  <a class="btn" href="#enquire">Send an enquiry</a>
+</header>
+
+<section id="about">
+  <h2>Hello, I’m Dawid Kowalski</h2>
+  <p>I’m a mechatronics student at the University Of Lincoln. I turn sketches, measurements and rough ideas into clean CAD files using Fusion 360. Tell me what you need and I’ll reply with a quote and timeframe before any work starts.</p>
+  <br>
+  <p>I have previously worked in industry temporarily for work experience. i provide affordable Cad modeling and technical drawing services for hobbyists, individuals and small businesses. my aim is to make CAD more accessible and affordable for people who may need help turning an idea, sketch or concept into a digital model or technical drawing.</p>
+  <br>
+  <p>As a developing engineer i take pride in my work, and i am always looking to improve my skills and learn new techniques while developing my proffesional capabilities.</p>
+</section>
+
+<section id="services">
+  <h2>What I can make</h2>
+  <ul>
+    <li><strong>3D modelling.</strong> Parts, products and assemblies from your sketches or measurements.</li>
+    <li><strong>2D technical drawings.</strong> Dimensioned drawings exported as PDF or DXF.</li>
+    <li><strong>3D print preparation.</strong> STL files checked and ready to slice.</li>
+  </ul>
+</section>
+
+<section id="enquire">
+  <h2>Enquire about a commission</h2>
+  <form id="form">
+    <label>Your name <input id="name" required></label>
+    <label>Your email <input id="email" type="email" required></label>
+    <label>Type of work
+      <select id="type">
+        <option>3D modelling</option>
+        <option>2D technical drawing</option>
+        <option>3D print preparation</option>
+        <option>Something else</option>
+      </select>
+    </label>
+    <label>Deadline (optional) <input id="deadline" type="date"></label>
+    <label>Project details <textarea id="details" rows="5" required></textarea></label>
+    <button class="btn" type="submit">Open email draft</button>
+  </form>
+  <p>Your email app will open with the message filled in. Press send there, and attach any sketches. You can also email <a id="direct"></a> directly.</p>
+</section>
+
+<footer>© 2026 Dawid Kowalski</footer>
+
+<script>
+const MY_EMAIL = "limitedcadenquiries@gmail.com"; // change this to your email
+
+const direct = document.getElementById("direct");
+direct.href = "mailto:" + MY_EMAIL;
+direct.textContent = MY_EMAIL;
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value;
+  const subject = `CAD enquiry: ${v("type")} from ${v("name")}`;
+  const body = `Name: ${v("name")}\nEmail: ${v("email")}\nType: ${v("type")}\nDeadline: ${v("deadline") || "Not given"}\n\n${v("details")}`;
+  location.href = `mailto:${MY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
